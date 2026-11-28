@@ -113,8 +113,10 @@ onUnmounted(() => {
                   @click="showUserMenu = !showUserMenu"
                 >
                   <span class="font-medium">{{ userName }}</span>
-                  <div
-                    class="w-5 h-5 i-heroicons-chevron-down"
+                  <BaseIcon
+                    collection="heroicons"
+                    name="chevron-down"
+                    class="w-5 h-5"
                     :class="{ 'rotate-180': showUserMenu }"
                   />
                 </button>
@@ -165,8 +167,8 @@ onUnmounted(() => {
           class="lg:hidden p-2 rounded-lg hover:bg-gray-100"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
-          <div v-if="!isMobileMenuOpen" class="w-6 h-6 i-heroicons-bars-3" />
-          <div v-else class="w-6 h-6 i-heroicons-x-mark" />
+          <BaseIcon v-if="!isMobileMenuOpen" collection="heroicons" name="bars-3" class="w-6 h-6" />
+          <BaseIcon v-else collection="heroicons" name="x-mark" class="w-6 h-6" />
         </button>
       </div>
     </div>
